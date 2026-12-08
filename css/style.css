@@ -1,5 +1,5 @@
 /* ============================================
-   TorchTrade.io — Design System & Styles
+   TorchTrade — Design System & Styles
    ============================================ */
 
 /* --- Self-hosted fonts (variable, latin) --- */
@@ -467,13 +467,15 @@ code, pre {
 /* --- How It Works --- */
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
   margin-top: 3rem;
+  max-width: 860px;
 }
 
 .step {
   position: relative;
+  min-width: 0;
 }
 
 .step-number {
@@ -886,6 +888,7 @@ code, pre {
   background: var(--bg-surface);
   text-align: center;
   transition: all 0.2s;
+  min-width: 0;
 }
 
 .dataset-card:hover {
@@ -902,6 +905,7 @@ code, pre {
 
 .dataset-tags {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.35rem;
   margin-bottom: 0.6rem;
@@ -1199,8 +1203,23 @@ code, pre {
 
 /* --- Quick Start --- */
 .quickstart-block {
-  max-width: 700px;
+  max-width: 860px;
   margin-top: 3rem;
+}
+
+.oss-support {
+  margin-top: 2rem;
+}
+
+.oss-support p {
+  color: var(--text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+.oss-support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* --- Footer --- */
@@ -1226,6 +1245,33 @@ code, pre {
   display: flex;
   gap: 0.75rem;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-support {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-support a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-surface);
+}
+
+.footer-support a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .badge {

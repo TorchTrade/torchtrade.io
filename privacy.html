@@ -4,15 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — TorchTrade</title>
+  <meta name="description" content="Privacy policy for the TorchTrade website on GitHub Pages. What Stripe, GitHub, and the local theme setting do with your data.">
+  <link rel="canonical" href="https://torchtrade.github.io/torchtrade.io/privacy.html">
+  <meta property="og:site_name" content="TorchTrade">
+  <meta property="og:title" content="Privacy Policy — TorchTrade">
+  <meta property="og:description" content="Privacy policy for the TorchTrade website on GitHub Pages. What Stripe, GitHub, and the local theme setting do with your data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://torchtrade.github.io/torchtrade.io/privacy.html">
+  <meta property="og:image" content="https://torchtrade.github.io/torchtrade.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy — TorchTrade">
+  <meta name="twitter:description" content="Privacy policy for the TorchTrade website on GitHub Pages.">
+  <meta name="twitter:image" content="https://torchtrade.github.io/torchtrade.io/assets/og-image.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('torchtrade-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
-        <img src="assets/logo-dark.png" alt="TorchTrade" class="nav-logo-img nav-logo-dark">
-        <img src="assets/logo.png" alt="TorchTrade" class="nav-logo-img nav-logo-light">
+        <img src="assets/logo-dark.png" alt="TorchTrade logo" width="560" height="560" class="nav-logo-img nav-logo-dark">
+        <img src="assets/logo.png" alt="TorchTrade logo" width="560" height="560" class="nav-logo-img nav-logo-light">
       </a>
       <div class="nav-actions">
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
@@ -28,7 +51,7 @@
       <div style="color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem;">
 
         <h3 style="color: var(--text-primary); margin-top: 2rem;">1. What We Collect</h3>
-        <p>The TorchTrade website (torchtrade.io) is a static website. We do not collect personal data directly. When you purchase a product, payment processing is handled by Stripe (stripe.com), who acts as the Merchant of Record. Stripe collects the information necessary to process your payment (name, email, payment details) under their own privacy policy.</p>
+        <p>The TorchTrade website (<a href="https://torchtrade.github.io/torchtrade.io/">https://torchtrade.github.io/torchtrade.io/</a>) is a static website. We do not collect personal data directly. When you purchase a product, payment processing is handled by Stripe (stripe.com), who acts as the Merchant of Record. Stripe collects the information necessary to process your payment (name, email, payment details) under their own privacy policy.</p>
 
         <h3 style="color: var(--text-primary); margin-top: 2rem;">2. Cookies</h3>
         <p>This website uses only a single local storage entry to remember your theme preference (dark/light mode). We do not use tracking cookies, analytics cookies, or third-party cookies.</p>
@@ -69,6 +92,11 @@
           <a href="privacy.html" style="text-decoration: none; color: var(--text-secondary); font-size: 0.8rem;">Privacy</a>
           <a href="refund.html" style="text-decoration: none; color: var(--text-secondary); font-size: 0.8rem;">Refund Policy</a>
         </div>
+      </div>
+      <div class="footer-support">
+        <a href="https://github.com/sponsors/TorchTrade" target="_blank" rel="noopener">GitHub Sponsors</a>
+        <a href="https://buymeacoffee.com/torchtrade" target="_blank" rel="noopener">Buy Me a Coffee</a>
+        <a href="https://discord.gg/ptqnufYmaj" target="_blank" rel="noopener">Discord</a>
       </div>
     </div>
   </footer>

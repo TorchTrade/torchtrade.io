@@ -3,24 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TorchTrade — RL-Powered Trading. From Research to Production.</title>
-  <meta name="description" content="Open-source framework for building, training, and deploying reinforcement learning trading agents. Built on TorchRL & PyTorch.">
+  <title>TorchTrade — Reinforcement Learning for Trading</title>
+  <meta name="description" content="Open-source framework for building, training, and deploying reinforcement learning trading agents. Built on TorchRL and PyTorch.">
+  <link rel="canonical" href="https://torchtrade.github.io/torchtrade.io/">
   <!-- Open Graph -->
-  <meta property="og:title" content="TorchTrade — RL-Powered Trading">
-  <meta property="og:description" content="Open-source framework for building, training, and deploying reinforcement learning trading agents. Built on TorchRL & PyTorch.">
+  <meta property="og:site_name" content="TorchTrade">
+  <meta property="og:title" content="TorchTrade — Reinforcement Learning for Trading">
+  <meta property="og:description" content="Open-source framework for building, training, and deploying reinforcement learning trading agents. Built on TorchRL and PyTorch.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://torchtrade.io">
+  <meta property="og:url" content="https://torchtrade.github.io/torchtrade.io/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TorchTrade — RL-Powered Trading">
-  <meta name="twitter:description" content="From research to production. Multi-timeframe observations, live brokers and prediction markets, spot & futures.">
-  <meta property="og:image" content="https://torchtrade.io/assets/og-image.png">
+  <meta name="twitter:title" content="TorchTrade — Reinforcement Learning for Trading">
+  <meta name="twitter:description" content="Open-source reinforcement learning for trading. Multi-timeframe observations, crypto spot and futures, and paper prediction markets.">
+  <meta property="og:image" content="https://torchtrade.github.io/torchtrade.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://torchtrade.io/assets/og-image.png">
+  <meta name="twitter:image" content="https://torchtrade.github.io/torchtrade.io/assets/og-image.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('torchtrade-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "TorchTrade",
+    "description": "Open-source reinforcement learning framework for building, training, and deploying trading agents. Built on TorchRL and PyTorch.",
+    "url": "https://torchtrade.github.io/torchtrade.io/",
+    "codeRepository": "https://github.com/TorchTrade/torchtrade",
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "version": "0.1.0",
+    "isAccessibleForFree": true
+  }
+  </script>
   <!-- Fade-in animation styles -->
   <style>
     .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -33,17 +56,17 @@
   <nav class="nav">
     <div class="nav-inner">
       <a href="#" class="nav-logo">
-        <img src="assets/logo-dark.png" alt="TorchTrade" class="nav-logo-img nav-logo-dark">
-        <img src="assets/logo.png" alt="TorchTrade" class="nav-logo-img nav-logo-light">
+        <img src="assets/logo-dark.png" alt="TorchTrade logo" width="560" height="560" class="nav-logo-img nav-logo-dark">
+        <img src="assets/logo.png" alt="TorchTrade logo" width="560" height="560" class="nav-logo-img nav-logo-light">
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#features">Features</a></li>
         <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#quickstart">Quick Start</a></li>
         <li><a href="#agents">Agents</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#datasets">Datasets</a></li>
         <li><a href="#brokers">Brokers</a></li>
-        <li><a href="#quickstart">Quick Start</a></li>
         <li><a href="https://torchtrade.github.io/torchtrade/" target="_blank" rel="noopener">Docs</a></li>
       </ul>
       <div class="nav-actions">
@@ -65,17 +88,20 @@
   <!-- ====== Hero ====== -->
   <section class="hero">
     <div class="container">
-      <img src="assets/logo-dark.png" alt="TorchTrade" class="hero-logo hero-logo-dark">
-      <img src="assets/logo.png" alt="TorchTrade" class="hero-logo hero-logo-light">
+      <img src="assets/logo-dark.png" alt="TorchTrade logo: an orange torch beside the TorchTrade wordmark" width="560" height="560" class="hero-logo hero-logo-dark">
+      <img src="assets/logo.png" alt="TorchTrade logo: an orange torch beside the TorchTrade wordmark" width="560" height="560" class="hero-logo hero-logo-light">
       <a href="#agents" class="hero-badge" style="text-decoration: none;"><span class="dot"></span> New — agents now work with Claude Code, Codex &amp; Cursor</a>
-      <h1>RL-Powered Trading.<br><span class="gradient">Research to Production.</span></h1>
+      <h1>Reinforcement Learning for Trading.<br><span class="gradient">Research to Production.</span></h1>
       <p class="hero-subtitle">
-        Open-source framework for building, training, and deploying machine learning based trading agents. Multi-timeframe observations, live brokers and prediction markets, spot &amp; futures, 19 free datasets on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">HuggingFace</a>. Same code for training/backtesting and live execution.
+        Open-source framework for building, training, and deploying reinforcement learning trading agents. Multi-timeframe observations, crypto spot and futures, paper prediction markets, and free datasets on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">Hugging Face</a>. Backtests and live runs share the TorchRL environment interface.
       </p>
       <div class="hero-ctas">
         <a href="https://github.com/TorchTrade/torchtrade" class="btn btn-primary" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
           Get Started
+        </a>
+        <a href="https://torchtrade.github.io/torchtrade/" class="btn btn-secondary" target="_blank" rel="noopener">
+          Read the docs
         </a>
         <a href="#agents" class="btn btn-secondary">
           Browse Agents
@@ -138,27 +164,27 @@
         <div class="feature-card">
           <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
           <h3>Live Brokers &amp; Prediction Markets</h3>
-          <p>Deploy to Alpaca (US stocks &amp; crypto), Binance, Bitget, Bybit, OKX, or Polymarket prediction markets. Paper trading included.</p>
+          <p>Alpaca is crypto spot. Binance, Bitget, Bybit, and OKX are USDT-margined futures. Polymarket is paper-only. Paper or testnet mode is available on the live venues.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
           <h3>Spot &amp; Futures</h3>
-          <p>Long-only spot trading or leveraged long/short futures with configurable leverage up to 125x. Bracket orders with SL/TP.</p>
+          <p>Long-only spot (leverage 1) or leveraged long/short futures, with leverage up to 125. Stop-loss and take-profit live on the SLTP environments.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
           <h3>TorchRL-Native</h3>
-          <p>Built on TensorDict and TorchRL. Composable transforms, standard loss modules, and seamless integration with PPO, DQN, SAC, and more.</p>
+          <p>Built on TensorDict and TorchRL. Composable transforms, standard loss modules, and example trainers for PPO, DQN, IQL, GRPO, and DSAC.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-          <h3>19 Free Datasets</h3>
-          <p>1-minute OHLCV data for BTC, ETH, SOL, and more on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">HuggingFace</a>. Spot, perpetual futures, and basis data. Validated and ready for training.</p>
+          <h3>Free Datasets</h3>
+          <p>37 public datasets on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">Hugging Face</a>, including 1-minute spot and perpetual OHLCV, basis, and funding series. Some entries are earlier revisions of the same pair.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-          <h3>Policy Analysis</h3>
-          <p>Behavioral fingerprinting, regime-conditional metrics, and buy-and-hold detection. Know what your agent actually learned.</p>
+          <h3>Performance Metrics</h3>
+          <p>Sharpe, Sortino, Calmar, max drawdown, and win rate from <code>torchtrade.metrics</code>, plus portfolio metrics for the multi-asset environment.</p>
         </div>
       </div>
     </div>
@@ -176,15 +202,18 @@
         <div class="step">
           <div class="step-number">1</div>
           <h3>Research</h3>
-          <p>Backtest strategies on historical data with offline environments. We provide <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">free datasets</a> to get started.</p>
+          <p>Backtest on historical OHLCV. Futures is <code>leverage</code> above 1 — there is no <code>trading_mode</code> argument. Free data is on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">Hugging Face</a>.</p>
           <div class="code-block">
 <code><span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> <span class="function">SequentialTradingEnv</span>
 <span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> <span class="function">SequentialTradingEnvConfig</span>
 
+<span class="comment"># df: OHLCV with a timestamp column (see Quick Start)</span>
 config = <span class="function">SequentialTradingEnvConfig</span>(
-    trading_mode=<span class="string">"futures"</span>,
+    leverage=<span class="number">5</span>,
+    action_levels=[<span class="number">-1</span>, <span class="number">0</span>, <span class="number">1</span>],
     time_frames=[<span class="string">"5min"</span>, <span class="string">"15min"</span>, <span class="string">"60min"</span>],
-    leverage=<span class="number">5.0</span>,
+    window_sizes=[<span class="number">12</span>, <span class="number">8</span>, <span class="number">24</span>],
+    execute_on=<span class="string">"5Min"</span>,
 )
 env = <span class="function">SequentialTradingEnv</span>(df, config)</code>
           </div>
@@ -193,38 +222,104 @@ env = <span class="function">SequentialTradingEnv</span>(df, config)</code>
         <div class="step">
           <div class="step-number">2</div>
           <h3>Train</h3>
-          <p>Train with PPO, DQN, GRPO, or any <a href="https://github.com/pytorch/rl" target="_blank" rel="noopener">TorchRL</a> algorithm out of the box. Or develop your own custom algorithm.</p>
+          <p>Train with the per-algorithm scripts under <code>examples/online_rl/</code> (PPO, DQN, IQL, GRPO, DSAC). There is no top-level <code>train.py</code>.</p>
           <div class="code-block">
-<code><span class="comment"># Hydra config-driven training</span>
-<span class="comment"># Multi-seed for statistical rigor</span>
-$ python train.py \
-    algo=ppo \
+<code><span class="comment"># Hydra overrides, from the repo root</span>
+uv run python examples/online_rl/ppo/train.py \
     env=sequential_futures \
-    seed=<span class="number">1,2,3</span> \
-    optim.lr=<span class="number">3e-4</span> \
-    logger=wandb</code>
+    env.symbol=<span class="string">"BTC/USD"</span> \
+    optim.lr=<span class="number">1e-4</span></code>
           </div>
         </div>
         <!-- Step 3: Deploy -->
         <div class="step">
           <div class="step-number">3</div>
           <h3>Deploy</h3>
-          <p>Go live on any supported broker with the same environment API.</p>
+          <p>Go live on Alpaca crypto spot or a USDT futures venue. Credentials are constructor arguments. <code>step_and_maybe_reset</code> returns the next observation — <code>env.step</code> alone leaves the policy on the same bar.</p>
           <div class="code-block">
-<code><span class="keyword">from</span> torchtrade.envs.live.binance <span class="keyword">import</span> (
-    <span class="function">BinanceFuturesTorchTradingEnv</span>
+<code><span class="keyword">import</span> os
+<span class="keyword">from</span> torchtrade.envs.live.binance.env <span class="keyword">import</span> (
+    <span class="function">BinanceFuturesTorchTradingEnv</span>,
+    <span class="function">BinanceFuturesTradingEnvConfig</span>,
 )
 
-env = <span class="function">BinanceFuturesTorchTradingEnv</span>(config)
-obs = env.<span class="function">reset</span>()
+config = <span class="function">BinanceFuturesTradingEnvConfig</span>(
+    symbol=<span class="string">"BTCUSDT"</span>,
+    time_frames=[<span class="string">"1Min"</span>],
+    window_sizes=[<span class="number">10</span>],
+    execute_on=<span class="string">"1Min"</span>,
+    demo=<span class="keyword">True</span>,
+    leverage=<span class="number">5</span>,
+)
+env = <span class="function">BinanceFuturesTorchTradingEnv</span>(
+    config,
+    api_key=os.environ[<span class="string">"BINANCE_API_KEY"</span>],
+    api_secret=os.environ[<span class="string">"BINANCE_SECRET_KEY"</span>],
+)
+td = env.<span class="function">reset</span>()
 <span class="keyword">while</span> <span class="keyword">True</span>:
-    action = policy(obs)
-    obs = env.<span class="function">step</span>(action)</code>
+    td[<span class="string">"action"</span>] = env.action_spec.<span class="function">rand</span>()
+    transition, td = env.<span class="function">step_and_maybe_reset</span>(td)
+    <span class="keyword">if</span> transition[<span class="string">"next"</span>, <span class="string">"done"</span>]:
+        <span class="keyword">break</span></code>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ====== Quick Start ====== -->
+  <section class="section" id="quickstart" style="background: var(--bg-surface);">
+    <div class="container">
+      <div class="fade-in">
+        <div class="section-label">Quick Start</div>
+        <h2 class="section-title">Up and running in minutes</h2>
+      </div>
+      <div class="quickstart-block fade-in">
+        <div class="code-block">
+<code><span class="comment"># Install</span>
+pip install torchtrade
+
+<span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> (
+    <span class="function">SequentialTradingEnv</span>,
+    <span class="function">SequentialTradingEnvConfig</span>,
+)
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+
+df = pd.<span class="function">read_csv</span>(<span class="string">"btcusdt_1m.csv"</span>)
+df[<span class="string">"timestamp"</span>] = pd.<span class="function">to_datetime</span>(df[<span class="string">"timestamp"</span>])
+
+<span class="comment"># leverage 1 is spot. The default action_levels include a short,</span>
+<span class="comment"># which warns unless you pass a long-only list.</span>
+config = <span class="function">SequentialTradingEnvConfig</span>(
+    leverage=<span class="number">1</span>,
+    action_levels=[<span class="number">0</span>, <span class="number">1</span>],
+    time_frames=[<span class="string">"1min"</span>, <span class="string">"5min"</span>, <span class="string">"15min"</span>],
+    window_sizes=[<span class="number">12</span>, <span class="number">8</span>, <span class="number">8</span>],
+    execute_on=<span class="string">"5Min"</span>,
+    initial_cash=<span class="number">1000</span>,
+)
+env = <span class="function">SequentialTradingEnv</span>(df, config)
+
+<span class="comment"># step() writes the outcome under "next" and leaves the root in place.</span>
+<span class="comment"># Advance with ["next"], or the loop never sees done.</span>
+td = env.<span class="function">reset</span>()
+<span class="keyword">while</span> <span class="keyword">not</span> td[<span class="string">"done"</span>].<span class="function">item</span>():
+    td[<span class="string">"action"</span>] = env.action_spec.<span class="function">rand</span>()
+    td = env.<span class="function">step</span>(td)[<span class="string">"next"</span>]</code>
+        </div>
+        <div class="oss-support">
+          <p>TorchTrade is MIT-licensed. The library stays free — sponsorships keep the datasets and docs moving.</p>
+          <div class="oss-support-links">
+            <a href="https://github.com/sponsors/TorchTrade" class="btn btn-secondary" target="_blank" rel="noopener">Sponsor on GitHub</a>
+            <a href="https://buymeacoffee.com/torchtrade" class="btn btn-secondary" target="_blank" rel="noopener">Buy Me a Coffee</a>
+            <a href="https://discord.gg/ptqnufYmaj" class="btn btn-secondary" target="_blank" rel="noopener">Join Discord</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <!-- ====== Agents Marketplace ====== -->
   <section class="section" id="agents">
@@ -240,7 +335,7 @@ obs = env.<span class="function">reset</span>()
 
       <!-- Agent Network Visualization -->
       <div class="agent-network">
-        <svg viewBox="0 0 800 240" class="agent-network-svg" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 800 240" class="agent-network-svg" role="img" aria-label="Diagram of Feature Engineer, Network Engineer, and Policy Analyst feeding a Live Executor, which connects to a broker" xmlns="http://www.w3.org/2000/svg">
 
           <!-- Connection paths (visible lines) -->
           <line class="net-line" x1="210" y1="50" x2="350" y2="50" />
@@ -335,7 +430,7 @@ obs = env.<span class="function">reset</span>()
           <div class="agent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
           <h3>Live Executor</h3>
           <div class="agent-filename">live-executor.md</div>
-          <p>Deploy trained policies to any supported broker. Knows APIs, error recovery, logging, paper trading, and the full path from testnet to mainnet.</p>
+          <p>Deploy trained policies to Alpaca, Binance, Bitget, Bybit, or OKX. Covers API setup, error recovery, logging, paper trading, and the path from testnet to mainnet. Polymarket stays paper-only.</p>
           <div class="agent-tags">
             <span class="agent-tag">5 Brokers</span>
             <span class="agent-tag">Spot & Futures</span>
@@ -383,12 +478,12 @@ obs = env.<span class="function">reset</span>()
           <div class="agent-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
           <h3>Policy Analyst</h3>
           <div class="agent-filename">policy-analyst.md</div>
-          <p>Evaluate what your trained agent actually learned. Behavioral fingerprinting, buy-and-hold detection, regime analysis, and actionable improvement recommendations.</p>
+          <p>Evaluate what your trained agent actually learned. Walks rollouts with the library's return, drawdown, and win-rate metrics and turns them into the next experiment.</p>
           <div class="agent-tags">
-            <span class="agent-tag">B&H Detection</span>
-            <span class="agent-tag">Regime Analysis</span>
-            <span class="agent-tag">Trade Metrics</span>
-            <span class="agent-tag">Diagnostics</span>
+            <span class="agent-tag">Sharpe</span>
+            <span class="agent-tag">Drawdown</span>
+            <span class="agent-tag">Win Rate</span>
+            <span class="agent-tag">Rollouts</span>
             <span class="agent-tag">Recommendations</span>
           </div>
           <a href="https://buy.stripe.com/00wcN684gezfdZs7f71ZS07" class="btn btn-buy">Buy — €4.99</a>
@@ -582,7 +677,7 @@ obs = env.<span class="function">reset</span>()
       <div class="fade-in">
         <div class="section-label">Datasets</div>
         <h2 class="section-title">Open datasets on HuggingFace</h2>
-        <p class="section-subtitle">19 free 1-minute OHLCV datasets across major crypto pairs. Spot and perpetual futures, validated for gaps, ready for training.</p>
+        <p class="section-subtitle">37 public datasets on the Torch-Trade Hugging Face org. The cards below are examples: 1-minute spot and perpetual OHLCV, plus basis. The org also publishes funding series, a multi-asset OKX set, and earlier date-range revisions of the same pairs.</p>
       </div>
       <div class="datasets-grid fade-in">
 
@@ -609,6 +704,7 @@ obs = env.<span class="function">reset</span>()
         <div class="dataset-card">
           <div class="dataset-pair">BNB/USDT</div>
           <div class="dataset-tags">
+            <span class="dataset-tag spot">Spot</span>
             <span class="dataset-tag perp">Perp</span>
             <span class="dataset-tag basis">Basis</span>
           </div>
@@ -649,7 +745,7 @@ obs = env.<span class="function">reset</span>()
 
         <div class="dataset-card dataset-more">
           <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener" class="dataset-more-link">
-            +12 more
+            View all
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
           </a>
           <div class="dataset-meta">View all on HuggingFace</div>
@@ -665,7 +761,7 @@ obs = env.<span class="function">reset</span>()
       <div class="fade-in">
         <div class="section-label">Integrations</div>
         <h2 class="section-title">Supported brokers &amp; markets</h2>
-        <p class="section-subtitle">Trade stocks, crypto spot, crypto futures, and prediction markets with paper trading support on every venue.</p>
+        <p class="section-subtitle">Crypto spot, USDT-margined futures, and paper prediction markets. Live venues have a paper or testnet switch. Polymarket does not place live orders.</p>
       </div>
 
 
@@ -673,102 +769,68 @@ obs = env.<span class="function">reset</span>()
         <div class="broker-card" data-broker="alpaca">
           <svg class="broker-card-logo" viewBox="0 0 378 378" aria-hidden="true"><use href="#brand-alpaca"/></svg>
           <h3>Alpaca</h3>
-          <div class="broker-type">Stocks &amp; Crypto Spot</div>
+          <div class="broker-type">Crypto Spot</div>
           <ul class="broker-specs">
-            <li>US stocks, ETFs, crypto</li>
+            <li>Crypto spot only — equities return no bars</li>
             <li>Commission-free</li>
             <li>Paper trading</li>
-            <li>Fractional shares</li>
+            <li>Fractional crypto size</li>
           </ul>
         </div>
         <div class="broker-card" data-broker="binance">
           <svg class="broker-card-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-binance"/></svg>
           <h3>Binance</h3>
-          <div class="broker-type">Spot &amp; Futures</div>
+          <div class="broker-type">USDT Futures</div>
           <ul class="broker-specs">
-            <li>1-125x leverage</li>
-            <li>Isolated &amp; cross margin</li>
-            <li>Testnet support</li>
-            <li>Funding fees tracked</li>
+            <li>Leverage 1–125×</li>
+            <li>Isolated and cross margin</li>
+            <li>Testnet via demo=True</li>
+            <li>SL/TP environment available</li>
           </ul>
         </div>
         <div class="broker-card" data-broker="bitget">
           <svg class="broker-card-logo broker-card-logo--wordmark" viewBox="0 0 220 60" aria-hidden="true"><use href="#brand-bitget"/></svg>
           <h3>Bitget</h3>
-          <div class="broker-type">Spot &amp; Futures</div>
+          <div class="broker-type">USDT Futures</div>
           <ul class="broker-specs">
-            <li>1-125x leverage</li>
-            <li>Low fees (0.02/0.06%)</li>
+            <li>Leverage 1–125×</li>
+            <li>Cross or isolated margin</li>
             <li>Demo trading</li>
-            <li>Copy trading ready</li>
+            <li>One-way or hedge mode</li>
           </ul>
         </div>
         <div class="broker-card" data-broker="bybit">
           <svg class="broker-card-logo broker-card-logo--wordmark" viewBox="0 0 200 60" aria-hidden="true"><use href="#brand-bybit"/></svg>
           <h3>Bybit</h3>
-          <div class="broker-type">Spot &amp; Futures</div>
+          <div class="broker-type">USDT Futures</div>
           <ul class="broker-specs">
-            <li>1-100x leverage</li>
+            <li>Leverage 1–100×</li>
             <li>Native bracket orders</li>
             <li>Testnet support</li>
-            <li>Low latency API</li>
+            <li>Cross or isolated margin</li>
           </ul>
         </div>
         <div class="broker-card" data-broker="okx">
           <svg class="broker-card-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#brand-okx"/></svg>
           <h3>OKX</h3>
-          <div class="broker-type">Spot &amp; Futures</div>
+          <div class="broker-type">USDT Futures</div>
           <ul class="broker-specs">
-            <li>1-125x leverage</li>
-            <li>Deep liquidity</li>
+            <li>Leverage 1–125×</li>
+            <li>Bracket orders</li>
             <li>Demo trading</li>
-            <li>Unified account</li>
+            <li>Cross or isolated margin</li>
           </ul>
         </div>
         <div class="broker-card" data-broker="polymarket">
           <svg class="broker-card-logo" viewBox="0 0 2184 2184" aria-hidden="true"><use href="#brand-polymarket"/></svg>
           <h3>Polymarket</h3>
-          <div class="broker-type">Prediction Markets</div>
+          <div class="broker-type">Paper Prediction Markets</div>
           <ul class="broker-specs">
-            <li>Binary YES/NO contracts</li>
-            <li>Politics, sports, crypto</li>
-            <li>On-chain settlement</li>
-            <li>USDC collateral</li>
+            <li>BTC, ETH, and SOL up/down markets</li>
+            <li>5-minute through daily cadences</li>
+            <li>Paper only — dry_run=False raises</li>
+            <li>Payoff is modelled, no live order</li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== Quick Start ====== -->
-  <section class="section" id="quickstart" style="background: var(--bg-surface);">
-    <div class="container">
-      <div class="fade-in">
-        <div class="section-label">Quick Start</div>
-        <h2 class="section-title">Up and running in minutes</h2>
-      </div>
-      <div class="quickstart-block fade-in">
-        <div class="code-block">
-<code><span class="comment"># Install TorchTrade</span>
-pip install torchtrade
-
-<span class="comment"># Create an environment and run your agent</span>
-<span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> <span class="function">SequentialTradingEnv</span>, <span class="function">SequentialTradingEnvConfig</span>
-<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
-
-df = pd.<span class="function">read_parquet</span>(<span class="string">"btcusdt_5m.parquet"</span>)
-config = <span class="function">SequentialTradingEnvConfig</span>(
-    trading_mode=<span class="string">"futures"</span>,
-    time_frames=[<span class="string">"5min"</span>, <span class="string">"15min"</span>, <span class="string">"60min"</span>],
-    window_sizes=[<span class="number">12</span>, <span class="number">8</span>, <span class="number">24</span>],
-    leverage=<span class="number">5.0</span>,
-)
-env = <span class="function">SequentialTradingEnv</span>(df, config)
-
-td = env.<span class="function">reset</span>()
-<span class="keyword">while</span> <span class="keyword">not</span> td[<span class="string">"done"</span>]:
-    td[<span class="string">"action"</span>] = policy(td)
-    td = env.<span class="function">step</span>(td)</code>
         </div>
       </div>
     </div>
@@ -791,6 +853,11 @@ td = env.<span class="function">reset</span>()
           <a href="privacy.html" class="badge" style="text-decoration: none; color: var(--text-secondary);">Privacy</a>
           <a href="refund.html" class="badge" style="text-decoration: none; color: var(--text-secondary);">Refund Policy</a>
         </div>
+      </div>
+      <div class="footer-support">
+        <a href="https://github.com/sponsors/TorchTrade" target="_blank" rel="noopener">GitHub Sponsors</a>
+        <a href="https://buymeacoffee.com/torchtrade" target="_blank" rel="noopener">Buy Me a Coffee</a>
+        <a href="https://discord.gg/ptqnufYmaj" target="_blank" rel="noopener">Discord</a>
       </div>
     </div>
   </footer>

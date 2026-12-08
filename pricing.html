@@ -4,17 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing — TorchTrade</title>
+  <meta name="description" content="Prices for TorchTrade Claude Code agents and the AGENTS.md pack. One-time purchases in EUR, delivered by Stripe. The TorchTrade library stays free under the MIT license.">
+  <link rel="canonical" href="https://torchtrade.github.io/torchtrade.io/pricing.html">
+  <meta property="og:site_name" content="TorchTrade">
+  <meta property="og:title" content="Pricing — TorchTrade">
+  <meta property="og:description" content="Prices for TorchTrade Claude Code agents and the AGENTS.md pack. One-time purchases in EUR, delivered by Stripe. The TorchTrade library stays free under the MIT license.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://torchtrade.github.io/torchtrade.io/pricing.html">
+  <meta property="og:image" content="https://torchtrade.github.io/torchtrade.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pricing — TorchTrade">
+  <meta name="twitter:description" content="Prices for TorchTrade Claude Code agents and the AGENTS.md pack. One-time purchases in EUR, delivered by Stripe.">
+  <meta name="twitter:image" content="https://torchtrade.github.io/torchtrade.io/assets/og-image.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var stored = localStorage.getItem('torchtrade-theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
-        <img src="assets/logo-dark.png" alt="TorchTrade" class="nav-logo-img nav-logo-dark">
-        <img src="assets/logo.png" alt="TorchTrade" class="nav-logo-img nav-logo-light">
+        <img src="assets/logo-dark.png" alt="TorchTrade logo" width="560" height="560" class="nav-logo-img nav-logo-dark">
+        <img src="assets/logo.png" alt="TorchTrade logo" width="560" height="560" class="nav-logo-img nav-logo-light">
       </a>
       <div class="nav-actions">
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"></button>
@@ -57,7 +78,7 @@
             </tr>
             <tr style="border-bottom: 1px solid var(--border);">
               <td style="padding: 0.75rem; font-weight: 600; color: var(--agent-pink);">Policy Analyst</td>
-              <td style="padding: 0.75rem;">Evaluate trained policies. Behavioral fingerprinting, buy-and-hold detection, regime analysis, trade-level metrics.</td>
+              <td style="padding: 0.75rem;">Evaluate trained policies using rollouts and the library's return, drawdown, and win-rate metrics, then turn that into the next experiment.</td>
               <td style="padding: 0.75rem; text-align: right; white-space: nowrap;">€4.99</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--border);">
@@ -118,6 +139,11 @@
           <a href="privacy.html" style="text-decoration: none; color: var(--text-secondary); font-size: 0.8rem;">Privacy</a>
           <a href="refund.html" style="text-decoration: none; color: var(--text-secondary); font-size: 0.8rem;">Refund Policy</a>
         </div>
+      </div>
+      <div class="footer-support">
+        <a href="https://github.com/sponsors/TorchTrade" target="_blank" rel="noopener">GitHub Sponsors</a>
+        <a href="https://buymeacoffee.com/torchtrade" target="_blank" rel="noopener">Buy Me a Coffee</a>
+        <a href="https://discord.gg/ptqnufYmaj" target="_blank" rel="noopener">Discord</a>
       </div>
     </div>
   </footer>
