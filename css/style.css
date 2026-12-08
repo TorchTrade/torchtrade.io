@@ -1,5 +1,5 @@
 /* ============================================
-   TorchTrade.io — Design System & Styles
+   TorchTrade — Design System & Styles
    ============================================ */
 
 /* --- Self-hosted fonts (variable, latin) --- */
@@ -474,6 +474,7 @@ code, pre {
 
 .step {
   position: relative;
+  min-width: 0;
 }
 
 .step-number {
@@ -527,6 +528,32 @@ code, pre {
 .code-block .string { color: #34d399; }
 .code-block .function { color: #f97316; }
 .code-block .number { color: #fb923c; }
+
+/* How It Works samples sit in three columns. Keep lines short
+   and the type a step smaller so a 1280px window shows every
+   line without a horizontal scrollbar. */
+#how-it-works .container {
+  max-width: 1360px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+#how-it-works .steps {
+  gap: 1.25rem;
+}
+
+#how-it-works .code-block {
+  padding: 0.85rem 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  #how-it-works .code-block code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
 
 /* --- Agents Marketplace --- */
 .agents-intro {
@@ -886,6 +913,7 @@ code, pre {
   background: var(--bg-surface);
   text-align: center;
   transition: all 0.2s;
+  min-width: 0;
 }
 
 .dataset-card:hover {
@@ -902,6 +930,7 @@ code, pre {
 
 .dataset-tags {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.35rem;
   margin-bottom: 0.6rem;
@@ -995,6 +1024,7 @@ code, pre {
   color: var(--text-secondary);
   transition: color 0.25s ease, transform 0.25s ease;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
 .broker-logo-item:hover {
@@ -1050,7 +1080,19 @@ code, pre {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-tertiary);
-  margin-bottom: 2rem;
+  margin-bottom: 0.35rem;
+}
+
+.referral-note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem;
+}
+
+#brokers .referral-note {
+  text-align: left;
+  margin: 1rem 0 0;
 }
 
 .brokers-strip .brokers-marquee {
@@ -1135,6 +1177,16 @@ code, pre {
   margin-bottom: 0.5rem;
 }
 
+.broker-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.broker-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 .broker-card .broker-type {
   font-size: 0.8rem;
   color: var(--accent);
@@ -1199,8 +1251,23 @@ code, pre {
 
 /* --- Quick Start --- */
 .quickstart-block {
-  max-width: 700px;
+  max-width: 860px;
   margin-top: 3rem;
+}
+
+.oss-support {
+  margin-top: 2rem;
+}
+
+.oss-support p {
+  color: var(--text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+.oss-support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* --- Footer --- */
@@ -1226,6 +1293,33 @@ code, pre {
   display: flex;
   gap: 0.75rem;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-support {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-support a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-surface);
+}
+
+.footer-support a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .badge {
