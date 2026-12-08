@@ -999,6 +999,7 @@ code, pre {
   color: var(--text-secondary);
   transition: color 0.25s ease, transform 0.25s ease;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
 .broker-logo-item:hover {
@@ -1137,6 +1138,25 @@ code, pre {
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
+}
+
+.broker-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.broker-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.fee-share-note {
+  margin: 1.75rem auto 0;
+  max-width: 42rem;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-tertiary);
 }
 
 .broker-card .broker-type {
