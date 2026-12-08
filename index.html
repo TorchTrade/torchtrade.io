@@ -306,26 +306,37 @@ pip install torchtrade
 )
 <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
 
-df = pd.<span class="function">read_csv</span>(<span class="string">"btcusdt_1m.csv"</span>)
-df[<span class="string">"timestamp"</span>] = pd.<span class="function">to_datetime</span>(df[<span class="string">"timestamp"</span>])
+df = pd.<span class="function">read_csv</span>(
+    <span class="string">"btcusdt_1m.csv"</span>
+)
+df[<span class="string">"timestamp"</span>] = pd.<span class="function">to_datetime</span>(
+    df[<span class="string">"timestamp"</span>]
+)
 
-<span class="comment"># leverage 1 is spot. The default action_levels include a short,</span>
-<span class="comment"># which warns unless you pass a long-only list.</span>
+<span class="comment"># Spot: leverage 1, long or flat.</span>
 config = <span class="function">SequentialTradingEnvConfig</span>(
     leverage=<span class="number">1</span>,
     action_levels=[<span class="number">0</span>, <span class="number">1</span>],
-    time_frames=[<span class="string">"1min"</span>, <span class="string">"5min"</span>, <span class="string">"15min"</span>],
+    time_frames=[
+        <span class="string">"1min"</span>,
+        <span class="string">"5min"</span>,
+        <span class="string">"15min"</span>,
+    ],
     window_sizes=[<span class="number">12</span>, <span class="number">8</span>, <span class="number">8</span>],
     execute_on=<span class="string">"5Min"</span>,
     initial_cash=<span class="number">1000</span>,
 )
-env = <span class="function">SequentialTradingEnv</span>(df, config)
+env = <span class="function">SequentialTradingEnv</span>(
+    df,
+    config,
+)
 
-<span class="comment"># step() writes the outcome under "next" and leaves the root in place.</span>
-<span class="comment"># Advance with ["next"], or the loop never sees done.</span>
+<span class="comment"># The next state is under "next".</span>
 td = env.<span class="function">reset</span>()
 <span class="keyword">while</span> <span class="keyword">not</span> td[<span class="string">"done"</span>].<span class="function">item</span>():
-    td[<span class="string">"action"</span>] = env.action_spec.<span class="function">rand</span>()
+    td[<span class="string">"action"</span>] = (
+        env.action_spec.<span class="function">rand</span>()
+    )
     td = env.<span class="function">step</span>(td)[<span class="string">"next"</span>]</code>
         </div>
         <div class="oss-support">
