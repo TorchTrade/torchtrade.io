@@ -529,6 +529,32 @@ code, pre {
 .code-block .function { color: #f97316; }
 .code-block .number { color: #fb923c; }
 
+/* How It Works samples sit in three columns. Keep lines short
+   and the type a step smaller so a 1280px window shows every
+   line without a horizontal scrollbar. */
+#how-it-works .container {
+  max-width: 1360px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+#how-it-works .steps {
+  gap: 1.25rem;
+}
+
+#how-it-works .code-block {
+  padding: 0.85rem 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  #how-it-works .code-block code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* --- Agents Marketplace --- */
 .agents-intro {
   font-size: 1rem;
@@ -1062,6 +1088,11 @@ code, pre {
   font-size: 0.9rem;
   color: var(--text-secondary);
   margin: 0 0 1.5rem;
+}
+
+#brokers .referral-note {
+  text-align: left;
+  margin: 1rem 0 0;
 }
 
 .brokers-strip .brokers-marquee {

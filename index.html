@@ -205,18 +205,27 @@
           <h3>Research</h3>
           <p>Backtest on historical candles, including the free datasets on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">Hugging Face</a>. Raise leverage above 1 for futures, or leave it at 1 for spot.</p>
           <div class="code-block">
-<code><span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> <span class="function">SequentialTradingEnv</span>
-<span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> <span class="function">SequentialTradingEnvConfig</span>
+<code><span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> (
+    <span class="function">SequentialTradingEnv</span>,
+    <span class="function">SequentialTradingEnvConfig</span>,
+)
 
-<span class="comment"># df: OHLCV with a timestamp column (see Quick Start)</span>
+<span class="comment"># df: OHLCV, with a timestamp</span>
 config = <span class="function">SequentialTradingEnvConfig</span>(
     leverage=<span class="number">5</span>,
     action_levels=[<span class="number">-1</span>, <span class="number">0</span>, <span class="number">1</span>],
-    time_frames=[<span class="string">"5min"</span>, <span class="string">"15min"</span>, <span class="string">"1hour"</span>],
+    time_frames=[
+        <span class="string">"5min"</span>,
+        <span class="string">"15min"</span>,
+        <span class="string">"1hour"</span>,
+    ],
     window_sizes=[<span class="number">12</span>, <span class="number">8</span>, <span class="number">24</span>],
     execute_on=<span class="string">"5Min"</span>,
 )
-env = <span class="function">SequentialTradingEnv</span>(df, config)</code>
+env = <span class="function">SequentialTradingEnv</span>(
+    df,
+    config,
+)</code>
           </div>
         </div>
         <!-- Step 2: Train -->
@@ -225,8 +234,10 @@ env = <span class="function">SequentialTradingEnv</span>(df, config)</code>
           <h3>Train</h3>
           <p>Train a PPO policy from the repo, or start from the DQN, IQL, GRPO, or DSAC scripts.</p>
           <div class="code-block">
-<code><span class="comment"># PPO on the bundled spot environment</span>
-uv run python examples/online_rl/ppo/train.py \
+<code><span class="comment"># PPO on the default environment</span>
+<span class="comment"># Data comes from Hugging Face</span>
+uv run python \
+    examples/online_rl/ppo/train.py \
     env=sequential \
     env.symbol=<span class="string">"BTC/USD"</span> \
     optim.lr=<span class="number">1e-4</span></code>
@@ -239,7 +250,7 @@ uv run python examples/online_rl/ppo/train.py \
           <p>Go live on Alpaca crypto spot, or on Binance, Bitget, Bybit, and OKX futures. Paper and testnet modes are there for the first run.</p>
           <div class="code-block">
 <code><span class="keyword">import</span> os
-<span class="keyword">from</span> torchtrade.envs.live.binance.env <span class="keyword">import</span> (
+<span class="keyword">from</span> torchtrade.envs.live.binance <span class="keyword">import</span> (
     <span class="function">BinanceFuturesTorchTradingEnv</span>,
     <span class="function">BinanceFuturesTradingEnvConfig</span>,
 )
@@ -254,13 +265,21 @@ config = <span class="function">BinanceFuturesTradingEnvConfig</span>(
 )
 env = <span class="function">BinanceFuturesTorchTradingEnv</span>(
     config,
-    api_key=os.environ[<span class="string">"BINANCE_API_KEY"</span>],
-    api_secret=os.environ[<span class="string">"BINANCE_SECRET_KEY"</span>],
+    api_key=os.environ[
+        <span class="string">"BINANCE_API_KEY"</span>
+    ],
+    api_secret=os.environ[
+        <span class="string">"BINANCE_SECRET_KEY"</span>
+    ],
 )
 td = env.<span class="function">reset</span>()
 <span class="keyword">while</span> <span class="keyword">True</span>:
-    td[<span class="string">"action"</span>] = env.action_spec.<span class="function">rand</span>()
-    transition, td = env.<span class="function">step_and_maybe_reset</span>(td)
+    td[<span class="string">"action"</span>] = (
+        env.action_spec.<span class="function">rand</span>()
+    )
+    transition, td = (
+        env.<span class="function">step_and_maybe_reset</span>(td)
+    )
     <span class="keyword">if</span> transition[<span class="string">"next"</span>, <span class="string">"done"</span>]:
         <span class="keyword">break</span></code>
           </div>
@@ -763,8 +782,8 @@ td = env.<span class="function">reset</span>()
         <div class="section-label">Integrations</div>
         <h2 class="section-title">Supported brokers &amp; markets</h2>
         <p class="section-subtitle">Crypto spot, USDT-margined futures, and paper prediction markets. Live venues have a paper or testnet switch. Polymarket does not place live orders.</p>
+        <p class="referral-note">Some signup links are referral links.</p>
       </div>
-
 
       <div class="brokers-grid fade-in">
         <div class="broker-card" data-broker="alpaca">
