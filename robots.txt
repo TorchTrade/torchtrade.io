@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://torchtrade.github.io/torchtrade.io/sitemap.xml

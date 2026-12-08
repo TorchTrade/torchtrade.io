@@ -115,6 +115,7 @@
   <section class="brokers-strip">
     <div class="container">
       <p class="brokers-strip-heading">Supported brokers and prediction markets</p>
+      <p class="referral-note">Some signup links are referral links.</p>
 
       <!-- Hidden SVG <symbol> defs — referenced by all marquee items via <use> -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -129,14 +130,14 @@
       <div class="brokers-marquee brokers-marquee--color" aria-label="Supported brokers">
         <div class="brokers-marquee-track">
           <!-- Set 1 -->
-          <a class="broker-logo-item" data-broker="alpaca" href="https://alpaca.markets/signup" target="_blank" rel="noopener" aria-label="Sign up for Alpaca"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 378 378"><use href="#brand-alpaca"/></svg><span>Alpaca</span></a>
+          <a class="broker-logo-item" data-broker="alpaca" href="https://app.alpaca.markets/signup" target="_blank" rel="noopener" aria-label="Sign up for Alpaca"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 378 378"><use href="#brand-alpaca"/></svg><span>Alpaca</span></a>
           <a class="broker-logo-item" data-broker="binance" href="https://accounts.binance.com/register?ref=25015935" target="_blank" rel="noopener" aria-label="Sign up for Binance"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 24 24"><use href="#brand-binance"/></svg><span>Binance</span></a>
           <a class="broker-logo-item" data-broker="bitget" href="https://share.bitget.com/u/VGN302X2" target="_blank" rel="noopener" aria-label="Sign up for Bitget"><svg class="broker-logo-mark" style="--logo-w: 130px" viewBox="0 0 220 60"><use href="#brand-bitget"/></svg><span>Bitget</span></a>
           <a class="broker-logo-item" data-broker="bybit" href="https://www.bybit.eu/invite?ref=MX42GRV" target="_blank" rel="noopener" aria-label="Sign up for Bybit"><svg class="broker-logo-mark" style="--logo-w: 120px" viewBox="0 0 200 60"><use href="#brand-bybit"/></svg><span>Bybit</span></a>
           <a class="broker-logo-item" data-broker="okx" href="https://my.okx.com/en-eu/join/52629853" target="_blank" rel="noopener" aria-label="Sign up for OKX"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 24 24"><use href="#brand-okx"/></svg><span>OKX</span></a>
           <a class="broker-logo-item" data-broker="polymarket" href="https://polymarket.com/" target="_blank" rel="noopener" aria-label="Browse markets at Polymarket"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 2184 2184"><use href="#brand-polymarket"/></svg><span>Polymarket</span></a>
           <!-- Set 2 (duplicate for seamless loop) -->
-          <a class="broker-logo-item" data-broker="alpaca" href="https://alpaca.markets/signup" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 378 378"><use href="#brand-alpaca"/></svg><span>Alpaca</span></a>
+          <a class="broker-logo-item" data-broker="alpaca" href="https://app.alpaca.markets/signup" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 378 378"><use href="#brand-alpaca"/></svg><span>Alpaca</span></a>
           <a class="broker-logo-item" data-broker="binance" href="https://accounts.binance.com/register?ref=25015935" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="broker-logo-mark" style="--logo-w: 40px" viewBox="0 0 24 24"><use href="#brand-binance"/></svg><span>Binance</span></a>
           <a class="broker-logo-item" data-broker="bitget" href="https://share.bitget.com/u/VGN302X2" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="broker-logo-mark" style="--logo-w: 130px" viewBox="0 0 220 60"><use href="#brand-bitget"/></svg><span>Bitget</span></a>
           <a class="broker-logo-item" data-broker="bybit" href="https://www.bybit.eu/invite?ref=MX42GRV" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="broker-logo-mark" style="--logo-w: 120px" viewBox="0 0 200 60"><use href="#brand-bybit"/></svg><span>Bybit</span></a>
@@ -202,7 +203,7 @@
         <div class="step">
           <div class="step-number">1</div>
           <h3>Research</h3>
-          <p>Backtest on historical OHLCV. Futures is <code>leverage</code> above 1 — there is no <code>trading_mode</code> argument. Free data is on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">Hugging Face</a>.</p>
+          <p>Backtest on historical candles, including the free datasets on <a href="https://huggingface.co/Torch-Trade" target="_blank" rel="noopener">Hugging Face</a>. Raise leverage above 1 for futures, or leave it at 1 for spot.</p>
           <div class="code-block">
 <code><span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> <span class="function">SequentialTradingEnv</span>
 <span class="keyword">from</span> torchtrade.envs.offline <span class="keyword">import</span> <span class="function">SequentialTradingEnvConfig</span>
@@ -222,11 +223,11 @@ env = <span class="function">SequentialTradingEnv</span>(df, config)</code>
         <div class="step">
           <div class="step-number">2</div>
           <h3>Train</h3>
-          <p>Train with the per-algorithm scripts under <code>examples/online_rl/</code> (PPO, DQN, IQL, GRPO, DSAC). There is no top-level <code>train.py</code>.</p>
+          <p>Train a PPO policy from the repo, or start from the DQN, IQL, GRPO, or DSAC scripts.</p>
           <div class="code-block">
-<code><span class="comment"># Hydra overrides, from the repo root</span>
+<code><span class="comment"># PPO on the bundled spot environment</span>
 uv run python examples/online_rl/ppo/train.py \
-    env=sequential_futures \
+    env=sequential \
     env.symbol=<span class="string">"BTC/USD"</span> \
     optim.lr=<span class="number">1e-4</span></code>
           </div>
@@ -235,7 +236,7 @@ uv run python examples/online_rl/ppo/train.py \
         <div class="step">
           <div class="step-number">3</div>
           <h3>Deploy</h3>
-          <p>Go live on Alpaca crypto spot or a USDT futures venue. Credentials are constructor arguments. <code>step_and_maybe_reset</code> returns the next observation — <code>env.step</code> alone leaves the policy on the same bar.</p>
+          <p>Go live on Alpaca crypto spot, or on Binance, Bitget, Bybit, and OKX futures. Paper and testnet modes are there for the first run.</p>
           <div class="code-block">
 <code><span class="keyword">import</span> os
 <span class="keyword">from</span> torchtrade.envs.live.binance.env <span class="keyword">import</span> (
@@ -269,7 +270,7 @@ td = env.<span class="function">reset</span>()
   </section>
 
   <!-- ====== Quick Start ====== -->
-  <section class="section" id="quickstart" style="background: var(--bg-surface);">
+  <section class="section" id="quickstart">
     <div class="container">
       <div class="fade-in">
         <div class="section-label">Quick Start</div>
@@ -768,13 +769,13 @@ td = env.<span class="function">reset</span>()
       <div class="brokers-grid fade-in">
         <div class="broker-card" data-broker="alpaca">
           <svg class="broker-card-logo" viewBox="0 0 378 378" aria-hidden="true"><use href="#brand-alpaca"/></svg>
-          <h3><a href="https://alpaca.markets/signup" target="_blank" rel="noopener">Alpaca</a></h3>
+          <h3><a href="https://app.alpaca.markets/signup" target="_blank" rel="noopener">Alpaca</a></h3>
           <div class="broker-type">Crypto Spot</div>
           <ul class="broker-specs">
             <li>Commission-free crypto spot</li>
             <li>Paper trading</li>
             <li>Real-time data</li>
-            <li>Equities are not supported</li>
+            <li>Built for algorithmic trading</li>
           </ul>
         </div>
         <div class="broker-card" data-broker="binance">
@@ -816,7 +817,7 @@ td = env.<span class="function">reset</span>()
           <div class="broker-type">USDT Futures</div>
           <ul class="broker-specs">
             <li>Futures, up to 125× leverage</li>
-            <li>Bracket orders via attachAlgoOrds</li>
+            <li>Bracket orders</li>
             <li>Demo trading</li>
             <li>Maker 0.02% / taker 0.05%</li>
           </ul>
@@ -828,13 +829,11 @@ td = env.<span class="function">reset</span>()
           <ul class="broker-specs">
             <li>BTC, ETH, and SOL up/down markets</li>
             <li>5-minute through daily cadences</li>
-            <li>Paper only — dry_run=False raises</li>
+            <li>Paper trading only</li>
             <li>Payoff is modelled, no live order</li>
           </ul>
         </div>
       </div>
-      <!-- PENDING: OKX builder-code fee share is not live on the site yet. Keep this one line until the opt-out docs exist. Do not add rates, venues, or opt-out steps before then. -->
-      <p class="fee-share-note">TorchTrade may receive a share of exchange fees on some integrations; see docs to opt out.</p>
     </div>
   </section>
 

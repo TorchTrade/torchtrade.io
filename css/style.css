@@ -467,10 +467,9 @@ code, pre {
 /* --- How It Works --- */
 .steps {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
   margin-top: 3rem;
-  max-width: 860px;
 }
 
 .step {
@@ -1055,7 +1054,14 @@ code, pre {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-tertiary);
-  margin-bottom: 2rem;
+  margin-bottom: 0.35rem;
+}
+
+.referral-note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem;
 }
 
 .brokers-strip .brokers-marquee {
@@ -1148,15 +1154,6 @@ code, pre {
 .broker-card h3 a:hover {
   color: var(--accent);
   text-decoration: none;
-}
-
-.fee-share-note {
-  margin: 1.75rem auto 0;
-  max-width: 42rem;
-  text-align: center;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: var(--text-tertiary);
 }
 
 .broker-card .broker-type {
